@@ -59,11 +59,9 @@
 
         'form-livro': function (f) {
             var ok = true;
-            var isbn = campo(f, 'isbn').value.trim();
             var exemplares = Number(campo(f, 'exemplares').value);
             if (campo(f, 'titulo').value.trim().length < 2) { erroCampo(campo(f, 'titulo'), 'Informe o título do livro.'); ok = false; }
             if (campo(f, 'autor').value.trim().length < 3) { erroCampo(campo(f, 'autor'), 'Informe o autor (mínimo 3 caracteres).'); ok = false; }
-            if (isbn !== '' && !/^[0-9-]{10,17}$/.test(isbn)) { erroCampo(campo(f, 'isbn'), 'ISBN inválido: use de 10 a 17 números/hífens.'); ok = false; }
             if (!Number.isInteger(exemplares) || exemplares < 1) { erroCampo(campo(f, 'exemplares'), 'Informe uma quantidade inteira maior que zero.'); ok = false; }
 
             var arquivo = campo(f, 'capa').files[0];

@@ -17,7 +17,7 @@ $sql = 'SELECT l.*, l.exemplares - (SELECT COUNT(*) FROM emprestimos e WHERE e.l
         FROM livros l';
 $params = [];
 if ($busca !== '') {
-    $sql .= ' WHERE l.titulo LIKE :b OR l.autor LIKE :b OR l.isbn LIKE :b';
+    $sql .= ' WHERE l.titulo LIKE :b OR l.autor LIKE :b';
     $params[':b'] = '%' . $busca . '%';
 }
 $sql .= ' ORDER BY l.titulo';
@@ -33,7 +33,7 @@ cabecalho('Acervo de Livros');
 
             <form class="form-busca" id="form-busca-livros" action="livros.php" method="get">
                 <label for="busca">Buscar livro</label>
-                <input type="search" id="busca" name="busca" value="<?= h($busca) ?>" placeholder="Título, autor ou ISBN" data-filtro="tbody-livros">
+                <input type="search" id="busca" name="busca" value="<?= h($busca) ?>" placeholder="Título ou autor" data-filtro="tbody-livros">
                 <button type="submit" class="btn btn-secundario">Buscar</button>
             </form>
 

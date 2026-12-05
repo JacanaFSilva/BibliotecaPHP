@@ -54,7 +54,6 @@ function criar_esquema(PDO $pdo): void
             id          INTEGER PRIMARY KEY AUTOINCREMENT,
             titulo      TEXT NOT NULL,
             autor       TEXT NOT NULL,
-            isbn        TEXT,
             categoria   TEXT NOT NULL,
             exemplares  INTEGER NOT NULL CHECK (exemplares >= 1),
             descricao   TEXT,

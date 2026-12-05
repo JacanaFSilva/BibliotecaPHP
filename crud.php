@@ -11,7 +11,6 @@ function validar_livro(array $post): array
     $dados = [
         'titulo'     => trim($post['titulo'] ?? ''),
         'autor'      => trim($post['autor'] ?? ''),
-        'isbn'       => trim($post['isbn'] ?? ''),
         'categoria'  => (string) ($post['categoria'] ?? ''),
         'exemplares' => trim((string) ($post['exemplares'] ?? '')),
         'descricao'  => trim($post['descricao'] ?? ''),
@@ -23,9 +22,6 @@ function validar_livro(array $post): array
     }
     if (tamanho($dados['autor']) < 3) {
         $erros['autor'] = 'Informe o autor (mínimo 3 caracteres).';
-    }
-    if ($dados['isbn'] !== '' && !preg_match('/^[0-9-]{10,17}$/', $dados['isbn'])) {
-        $erros['isbn'] = 'ISBN inválido: use de 10 a 17 números/hífens.';
     }
     if (!array_key_exists($dados['categoria'], CATEGORIAS)) {
         $erros['categoria'] = 'Escolha uma categoria válida.';
@@ -40,7 +36,7 @@ function validar_livro(array $post): array
 }
 
 $erros = [];
-$form = ['titulo' => '', 'autor' => '', 'isbn' => '', 'categoria' => 'literatura', 'exemplares' => 1, 'descricao' => '', 'capa' => null];
+$form = ['titulo' => '', 'autor' => '', 'categoria' => 'literatura', 'exemplares' => 1, 'descricao' => '', 'capa' => null];
 $editandoId = 0;
 
 /* ---------- Create / Update / Delete ---------- */
@@ -82,14 +78,14 @@ if (e_post()) {
 
             if ($acao === 'criar') {
                 executar(
-                    'INSERT INTO livros (titulo, autor, isbn, categoria, exemplares, descricao, capa) VALUES (?, ?, ?, ?, ?, ?, ?)',
-                    [$dados['titulo'], $dados['autor'], $dados['isbn'], $dados['categoria'], $dados['exemplares'], $dados['descricao'], $capa]
+                    'INSERT INTO livros (titulo, autor, categoria, exemplares, descricao, capa) VALUES (?, ?, ?, ?, ?, ?)',
+                    [$dados['titulo'], $dados['autor'], $dados['categoria'], $dados['exemplares'], $dados['descricao'], $capa]
                 );
                 flash('sucesso', 'Livro cadastrado com sucesso.');
             } else {
                 executar(
-                    'UPDATE livros SET titulo = ?, autor = ?, isbn = ?, categoria = ?, exemplares = ?, descricao = ?, capa = ? WHERE id = ?',
-                    [$dados['titulo'], $dados['autor'], $dados['isbn'], $dados['categoria'], $dados['exemplares'], $dados['descricao'], $capa, $id]
+                    'UPDATE livros SET titulo = ?, autor = ?, categoria = ?, exemplares = ?, descricao = ?, capa = ? WHERE id = ?',
+                    [$dados['titulo'], $dados['autor'], $dados['categoria'], $dados['exemplares'], $dados['descricao'], $capa, $id]
                 );
                 if ($capa !== $capaAtual) {
                     apagar_capa($capaAtual); // remove do disco a imagem que deixou de ser usada
@@ -132,7 +128,7 @@ $sql = 'SELECT l.*, l.exemplares - (SELECT COUNT(*) FROM emprestimos e WHERE e.l
         FROM livros l';
 $params = [];
 if ($busca !== '') {
-    $sql .= ' WHERE l.titulo LIKE :b OR l.autor LIKE :b OR l.isbn LIKE :b';
+    $sql .= ' WHERE l.titulo LIKE :b OR l.autor LIKE :b';
     $params[':b'] = '%' . $busca . '%';
 }
 $sql .= ' ORDER BY l.titulo';
@@ -170,12 +166,6 @@ cabecalho('Gerenciar Acervo');
                             <label for="autor">Autor</label>
                             <input type="text" id="autor" name="autor" value="<?= h($form['autor']) ?>" required>
                             <?php erro_campo($erros, 'autor'); ?>
-                        </div>
-
-                        <div class="campo">
-                            <label for="isbn">ISBN</label>
-                            <input type="text" id="isbn" name="isbn" value="<?= h($form['isbn']) ?>" placeholder="Ex.: 978-85-333-0227-3">
-                            <?php erro_campo($erros, 'isbn'); ?>
                         </div>
 
                         <div class="campo">
@@ -228,7 +218,7 @@ cabecalho('Gerenciar Acervo');
         <section class="cabecalho-lista">
             <form class="form-busca" action="crud.php" method="get">
                 <label for="busca">Buscar livro</label>
-                <input type="search" id="busca" name="busca" value="<?= h($busca) ?>" placeholder="Título, autor ou ISBN" data-filtro="tbody-livros">
+                <input type="search" id="busca" name="busca" value="<?= h($busca) ?>" placeholder="Título ou autor" data-filtro="tbody-livros">
                 <button type="submit" class="btn btn-secundario">Buscar</button>
             </form>
         </section>
