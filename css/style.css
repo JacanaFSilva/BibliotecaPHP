@@ -1,0 +1,631 @@
+/* ==========================================================
+   Biblioteca Central — Etapa 2: CSS
+   Pilares: Flexbox, Grid e Media Queries (mobile-first)
+   ========================================================== */
+
+/* ---------- Variáveis ---------- */
+:root {
+    --verde: #1f5f4a;
+    --verde-escuro: #174a3a;
+    --verde-claro: #e3efe9;
+    --ambar: #c58a2b;
+    --fundo: #f6f4ef;
+    --superficie: #ffffff;
+    --texto: #2b2b2b;
+    --texto-suave: #666666;
+    --borda: #dcd7cc;
+    --perigo: #a33a2c;
+    --raio: 10px;
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --largura-max: 1100px;
+}
+
+/* ---------- Reset básico ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--texto);
+    background: var(--fundo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3, h4 {
+    color: #000000;
+    line-height: 1.25;
+    margin: 0 0 0.5rem;
+}
+
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1rem; }
+
+a {
+    color: var(--verde);
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+    outline: 3px solid var(--ambar);
+    outline-offset: 2px;
+}
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Cabeçalho e navegação ---------- */
+.site-header {
+    background: var(--superficie);
+    border-bottom: 4px solid var(--verde);
+    box-shadow: var(--sombra);
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.logo h1 {
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    color: var(--texto);
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.main-nav a:hover {
+    background: var(--verde-claro);
+    text-decoration: none;
+}
+
+.main-nav a[aria-current="page"] {
+    background: var(--verde);
+    color: #ffffff;
+}
+
+/* ---------- Estrutura geral ---------- */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+}
+
+section { margin-bottom: 2rem; }
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    border: 2px solid transparent;
+    border-radius: var(--raio);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--verde);
+    color: #ffffff;
+}
+
+.btn-primary:hover { background: var(--verde-escuro); }
+
+.btn-secundario {
+    background: var(--superficie);
+    color: var(--verde);
+    border-color: var(--verde);
+}
+
+.btn-secundario:hover { background: var(--verde-claro); }
+
+/* ---------- Página inicial ---------- */
+.hero {
+    background: var(--verde-claro);
+    border-radius: var(--raio);
+    padding: 2.5rem 1.25rem;
+    text-align: center;
+}
+
+.hero h2 { font-size: 1.9rem; }
+
+.hero p {
+    max-width: 640px;
+    margin: 0 auto 1.25rem;
+}
+
+.perfis h2,
+.sobre h2 { text-align: center; }
+
+.perfis-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.perfil-card {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--ambar);
+    border-radius: var(--raio);
+    padding: 1.25rem;
+    box-shadow: var(--sombra);
+}
+
+.sobre p {
+    max-width: 720px;
+    margin: 0 auto 1.25rem;
+    text-align: center;
+}
+
+/* ---------- Tabelas ---------- */
+.tabela-responsiva {
+    overflow-x: auto;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+caption {
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    text-align: left;
+    color: #000000;
+}
+
+th, td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+thead th {
+    background: var(--verde);
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+tbody tr:nth-child(even) { background: #faf8f3; }
+tbody tr:hover { background: var(--verde-claro); }
+
+.acoes a {
+    display: inline-block;
+    margin: 0.1rem 0.15rem 0.1rem 0;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--verde);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.acoes a:hover {
+    background: var(--verde);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* ---------- Formulários ---------- */
+.auth-page,
+.pagina-form {
+    display: flex;
+    justify-content: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 560px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 1.5rem 1.25rem;
+}
+
+fieldset {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1rem;
+    margin: 0 0 1.25rem;
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.campo { margin-bottom: 1rem; }
+
+.campo label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: var(--texto);
+    background: #ffffff;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(31, 95, 74, 0.2);
+}
+
+textarea { resize: vertical; }
+
+.campo-checkbox,
+.campo-radio {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.campo-checkbox label,
+.campo-radio label {
+    margin: 0;
+    font-weight: 400;
+}
+
+.campo-checkbox input,
+.campo-radio input {
+    width: auto;
+    accent-color: var(--verde);
+}
+
+.hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.form-links {
+    margin: 1.25rem 0 0;
+    text-align: center;
+}
+
+.form-box .btn-primary { width: 100%; }
+
+.acoes-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ---------- Painéis (dashboards) ---------- */
+.boas-vindas {
+    background: var(--verde-claro);
+    border-left: 6px solid var(--verde);
+    border-radius: var(--raio);
+    padding: 1.25rem;
+}
+
+.boas-vindas p { margin: 0; }
+
+.resumo-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.card-resumo {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.card-resumo h3 {
+    font-size: 1rem;
+    color: #000000;
+}
+
+.card-resumo .numero {
+    margin: 0.25rem 0;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--verde);
+}
+
+.lista-atalhos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ---------- Páginas de listagem ---------- */
+.cabecalho-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cabecalho-lista h2,
+.cabecalho-lista p { margin: 0; }
+
+.form-busca {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-busca label { font-weight: 600; }
+
+.novo-emprestimo {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 1.25rem;
+    max-width: 560px;
+}
+
+.novo-emprestimo .btn { width: 100%; }
+
+/* ---------- Rodapé ---------- */
+.site-footer {
+    background: var(--verde-escuro);
+    color: #e9f1ed;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.site-footer p { margin: 0 0 0.5rem; }
+
+.site-footer ul {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.site-footer a { color: #ffffff; }
+
+/* ==========================================================
+   Tablet (≥ 600px)
+   ========================================================== */
+@media (min-width: 600px) {
+    .perfis-grid,
+    .resumo-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-box { padding: 2rem; }
+
+    .acoes-form {
+        flex-direction: row;
+    }
+
+    .acoes-form .btn { flex: 1; }
+
+    .lista-atalhos {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .form-busca {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .form-busca input,
+    .form-busca select {
+        flex: 1;
+        width: auto;
+        max-width: 360px;
+    }
+
+    .cabecalho-lista .btn { align-self: flex-start; }
+}
+
+/* ==========================================================
+   Desktop (≥ 900px)
+   ========================================================== */
+@media (min-width: 900px) {
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.75rem 2rem;
+    }
+
+    .perfis-grid,
+    .resumo-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero { padding: 4rem 2rem; }
+    .hero h2 { font-size: 2.4rem; }
+
+    main { padding: 2rem 1.5rem 3rem; }
+}
+
+/* ==========================================================
+   Etapa 3: estilos de apoio ao JavaScript
+   (mensagens, erros de validação, status e contas de demonstração)
+   ========================================================== */
+[hidden] { display: none !important; }
+
+.msg {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--borda);
+    background: var(--superficie);
+}
+
+.msg-sucesso {
+    background: var(--verde-claro);
+    border-left-color: var(--verde);
+    color: var(--verde-escuro);
+}
+
+.msg-erro {
+    background: #f8e5e1;
+    border-left-color: var(--perigo);
+    color: #7a2a20;
+}
+
+.erro-campo {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--perigo);
+}
+
+input.invalido,
+select.invalido,
+textarea.invalido {
+    border-color: var(--perigo);
+}
+
+.status-ativo { color: var(--verde); font-weight: 600; }
+.status-atrasado { color: var(--perigo); font-weight: 700; }
+.status-devolvido { color: var(--texto-suave); }
+
+.acoes a.acao-excluir {
+    border-color: var(--perigo);
+    color: var(--perigo);
+}
+
+.acoes a.acao-excluir:hover {
+    background: var(--perigo);
+    color: #ffffff;
+}
+
+/* Botões de ação dentro de formulários (tabelas) */
+.form-inline { display: inline; }
+
+.btn-excluir {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.85rem;
+    background: var(--superficie);
+    color: var(--perigo);
+    border: 1px solid var(--perigo);
+    border-radius: 6px;
+}
+
+.btn-excluir:hover {
+    background: var(--perigo);
+    color: #ffffff;
+}
+
+.btn-acao {
+    padding: 0.2rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    background: var(--superficie);
+    color: var(--verde);
+    border: 1px solid var(--verde);
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-acao:hover {
+    background: var(--verde);
+    color: #ffffff;
+}
+
+.btn-excluir { font: inherit; font-size: 0.85rem; cursor: pointer; }
+
+/* Capas dos livros */
+.capa-mini {
+    display: block;
+    width: 40px;
+    height: 56px;
+    object-fit: cover;
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+}
+
+.sem-capa { color: var(--texto-suave); }
+
+.capa-preview {
+    display: block;
+    width: 96px;
+    height: 134px;
+    object-fit: cover;
+    margin: 0 0 0.5rem;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+}
